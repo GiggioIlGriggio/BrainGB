@@ -119,7 +119,7 @@ class GAT(torch.nn.Module):
             conv = torch_geometric.nn.Sequential('x, edge_index, edge_attr', [
                 (MPGATConv(hidden_dim, hidden_dim, heads=num_heads, dropout=dropout,
                                  gat_mp_type=gat_mp_type),'x, edge_index, edge_attr -> x'),
-                nn.Linear(hidden_dim* num_heads, hidden_dim),
+                nn.Linear(hidden_dim* num_heads, node_dim),
                 nn.LeakyReLU(negative_slope=0.2),
                 nn.BatchNorm1d(node_dim)
             ])

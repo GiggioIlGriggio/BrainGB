@@ -115,7 +115,7 @@ class GCN(torch.nn.Module):
             input_dim = node_dim
             conv = torch_geometric.nn.Sequential('x, edge_index, edge_attr', [
                 (MPGCNConv(hidden_dim, hidden_dim, edge_emb_dim, gcn_mp_type, bucket_sz, normalize=True, bias=True),'x, edge_index, edge_attr -> x'),
-                nn.Linear(hidden_dim, hidden_dim),
+                nn.Linear(hidden_dim, node_dim),
                 nn.LeakyReLU(negative_slope=0.2),
                 nn.BatchNorm1d(node_dim)
             ])
